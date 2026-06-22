@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vault — Secure Password Manager</title>
+    <meta name="description" content="Secure encrypted password manager with AES encryption.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div id="app">
+
+    <!-- ══════════════════ AUTH VIEW ══════════════════ -->
+    <div id="auth-view" class="view active">
+        <div class="auth-bg-split">
+            <!-- Left branding panel -->
+            <div class="auth-branding">
+                <div class="auth-brand-logo">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <h1>Vault</h1>
+                <p>Your encrypted password safe.<br>Zero-knowledge. Always secure.</p>
+                <ul class="auth-features">
+                    <li><i class="fa-solid fa-shield-halved"></i> AES-256 Encrypted</li>
+                    <li><i class="fa-solid fa-eye-slash"></i> Zero-Knowledge Architecture</li>
+                    <li><i class="fa-solid fa-bolt"></i> Instant Copy & Reveal</li>
+                </ul>
+            </div>
+
+            <!-- Right form panel -->
+            <div class="auth-form-panel">
+                <div class="auth-card">
+                    <h2 id="auth-heading">Welcome back</h2>
+                    <p class="auth-sub">Sign in to access your vault</p>
+
+                    <div class="auth-tabs">
+                        <button id="tab-login" class="active">Sign In</button>
+                        <button id="tab-register">Create Account</button>
+                    </div>
+
+                    <form id="auth-form">
+                        <div class="input-group">
+                            <label for="username">Username</label>
+                            <div class="input-wrap">
+                                <i class="fa-solid fa-user"></i>
+                                <input type="text" id="username" placeholder="Enter username" required>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="password">Master Password</label>
+                            <div class="input-wrap">
+                                <i class="fa-solid fa-lock"></i>
+                                <input type="password" id="password" placeholder="Enter master password" required>
+                            </div>
+                        </div>
+                        <button type="submit" id="auth-btn" class="btn-primary">Sign In</button>
+                        <p id="auth-error" class="error-msg"></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══════════════════ DASHBOARD VIEW ══════════════════ -->
+    <div id="dashboard-view" class="view">
+        <div class="client-layout">
+
+            <!-- LEFT SIDEBAR -->
+            <aside class="sidebar">
+                <div class="sidebar-logo">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>Vault</span>
+                </div>
+
+                <button id="add-new-btn" class="compose-btn">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    <span>New Entry</span>
+                </button>
+
+                <nav class="sidebar-nav">
+                    <span class="nav-section-label">Folders</span>
+                    <a href="#" class="nav-item active" data-filter="all">
+                        <i class="fa-solid fa-vault"></i> All Entries
+                        <span class="nav-badge" id="count-all">0</span>
+                    </a>
+                    <a href="#" class="nav-item" data-filter="login">
+                        <i class="fa-solid fa-user-circle"></i> Logins
+                    </a>
+                    <a href="#" class="nav-item" data-filter="bank">
+                        <i class="fa-solid fa-building-columns"></i> Banking
+                    </a>
+                    <a href="#" class="nav-item" data-filter="social">
+                        <i class="fa-brands fa-slack"></i> Social
+                    </a>
+                    <a href="#" class="nav-item" data-filter="work">
+                        <i class="fa-solid fa-briefcase"></i> Work
+                    </a>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <div class="user-avatar">
+                        <i class="fa-solid fa-circle-user"></i>
+                    </div>
+                    <div class="user-info">
+                        <span id="welcome-msg">User</span>
+                        <span class="user-tag">Master Account</span>
+                    </div>
+                    <button id="logout-btn" class="logout-icon-btn" title="Sign out">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- MAIN CONTENT -->
+            <main class="mail-main">
+
+                <!-- Top bar -->
+                <div class="mail-topbar">
+                    <div class="topbar-title">
+                        <h2>All Entries</h2>
+                        <span class="topbar-subtitle">Your encrypted passwords</span>
+                    </div>
+                    <div class="search-bar">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="search-input" placeholder="Search vault...">
+                    </div>
+                </div>
+
+                <!-- Column headers -->
+                <div class="list-header">
+                    <span class="col-icon"></span>
+                    <span class="col-title">Title</span>
+                    <span class="col-url">URL / App</span>
+                    <span class="col-password">Password</span>
+                    <span class="col-notes">Notes</span>
+                    <span class="col-actions">Actions</span>
+                </div>
+
+                <!-- Password list -->
+                <div class="passwords-grid" id="passwords-container">
+                    <!-- Rows injected by JS -->
+                </div>
+            </main>
+
+        </div>
+    </div>
+
+    <!-- ══════════════════ MODAL (Compose style) ══════════════════ -->
+    <div id="password-modal" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title-wrap">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    <h3 id="modal-title">New Entry</h3>
+                </div>
+                <button id="close-modal" class="icon-btn close-btn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="password-form">
+                <input type="hidden" id="entry-old-title">
+
+                <div class="modal-fields">
+                    <div class="input-group">
+                        <label for="entry-title">
+                            <i class="fa-solid fa-tag"></i> Title
+                        </label>
+                        <input type="text" id="entry-title" required placeholder="e.g. Google, GitHub, Netflix">
+                    </div>
+                    <div class="input-group">
+                        <label for="entry-url">
+                            <i class="fa-solid fa-link"></i> URL / App Name
+                        </label>
+                        <input type="text" id="entry-url" placeholder="https://example.com">
+                    </div>
+                    <div class="input-group">
+                        <label for="entry-password">
+                            <i class="fa-solid fa-key"></i> Password
+                        </label>
+                        <div class="password-input-wrapper">
+                            <input type="password" id="entry-password" required placeholder="Enter or generate password">
+                            <button type="button" id="generate-pw-btn" class="icon-btn" title="Generate Random Password">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </button>
+                            <button type="button" id="toggle-visibility-btn" class="icon-btn" title="Toggle Visibility">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="entry-notes">
+                            <i class="fa-solid fa-note-sticky"></i> Notes
+                        </label>
+                        <textarea id="entry-notes" rows="3" placeholder="Optional notes or hints..."></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <p id="modal-error" class="error-msg"></p>
+                    <div class="modal-footer-actions">
+                        <button type="button" id="cancel-modal-btn" class="btn-ghost">Cancel</button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fa-solid fa-floppy-disk"></i> Save Entry
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<script>
+    // Cancel button wires up to close modal
+    document.getElementById('cancel-modal-btn').addEventListener('click', () => {
+        document.getElementById('close-modal').click();
+    });
+    // Sidebar nav filter (visual only — real filter uses search logic)
+    document.querySelectorAll('.nav-item').forEach(item => {
+        item.addEventListener('click', e => {
+            e.preventDefault();
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            item.classList.add('active');
+            const filter = item.dataset.filter;
+            const searchInput = document.getElementById('search-input');
+            if (filter === 'all') {
+                searchInput.value = '';
+            } else {
+                searchInput.value = filter;
+            }
+            searchInput.dispatchEvent(new Event('input'));
+        });
+    });
+</script>
+</body>
+</html>

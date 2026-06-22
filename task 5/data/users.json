@@ -1,0 +1,18 @@
+{
+    "admin1": {
+        "password_hash": "$2b$12$3gWROF3.j4Wu57sURc7HOuWwyX4LHVHlc2VCCIB2Fj8UYLKRIKR3m",
+        "salt": "F+YCRz454Btos957noXQOQ=="
+    },
+    "studio_fox": {
+        "password_hash": "$2b$12$AhHOedqsdGc.GvC759.IJ.YTUFbaz.BJD2WXjLNKZDU9geNoea5pa",
+        "salt": "BPGKT8N99o+zHnz8FUdCsw=="
+    },
+    "djo": {
+        "password_hash": "$2b$12$J88F9IVt1AYrOSDQkOxV2ul/fy/Got/vgwBw/qZQdLC86U.p7u34a",
+        "salt": "GVfmAQc7jRNOnE+lopjJVw=="
+    },
+    "admi": {
+        "password_hash": "$2b$12$k6xfLlEzuaj9Hpo3.Rpqr.eGT5EBgVIThWew.9iKMGOXlst2a4zUS",
+        "salt": "CP0tf5qEr9O/Wan9oEhdsQ=="
+    }
+}
